@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialPulse — Social Media Management Packages</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0A0A0F;
+    --paper: #F7F6F2;
+    --mid: #E8E6DF;
+    --accent: #5B4FE8;
+    --accent2: #FF5C35;
+    --muted: #7A7A8A;
+    --white: #FFFFFF;
+    --card-bg: #FFFFFF;
+    --green: #00C896;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(247,246,242,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--mid);
+  }
+  .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.35rem; letter-spacing: -0.5px; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: .88rem; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--accent); color: #fff; border: none; padding: 10px 22px;
+    border-radius: 8px; font-family: 'Inter', sans-serif; font-weight: 600;
+    font-size: .88rem; cursor: pointer; transition: transform .15s, box-shadow .15s;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(91,79,232,.35); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 120px 24px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #EEF0FF; color: var(--accent);
+    font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 100px; margin-bottom: 28px;
+    border: 1px solid rgba(91,79,232,.2);
+    animation: fadeUp .6s ease both;
+  }
+  .hero-badge .dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    line-height: 1.05; letter-spacing: -2px;
+    max-width: 900px;
+    animation: fadeUp .7s .1s ease both;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p {
+    max-width: 540px; font-size: 1.1rem; color: var(--muted); line-height: 1.7;
+    margin: 24px auto 0;
+    animation: fadeUp .7s .2s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 14px; margin-top: 40px; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp .7s .3s ease both;
+  }
+  .btn-primary {
+    background: var(--accent); color: #fff; border: none; padding: 14px 32px;
+    border-radius: 10px; font-family: 'Inter', sans-serif; font-weight: 600;
+    font-size: 1rem; cursor: pointer; transition: transform .15s, box-shadow .15s;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(91,79,232,.4); }
+  .btn-secondary {
+    background: transparent; color: var(--ink); border: 1.5px solid var(--mid);
+    padding: 14px 32px; border-radius: 10px; font-family: 'Inter', sans-serif;
+    font-weight: 600; font-size: 1rem; cursor: pointer; transition: border-color .2s, background .2s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); background: rgba(91,79,232,.04); }
+
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 72px; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp .7s .4s ease both;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2rem; line-height: 1;
+    color: var(--ink);
+  }
+  .stat-label { font-size: .8rem; color: var(--muted); margin-top: 4px; font-weight: 500; }
+
+  /* floating blobs */
+  .blob {
+    position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; z-index: -1;
+    animation: float 8s ease-in-out infinite;
+  }
+  .blob-1 { width: 400px; height: 400px; background: rgba(91,79,232,.12); top: 10%; left: -5%; animation-delay: 0s; }
+  .blob-2 { width: 300px; height: 300px; background: rgba(255,92,53,.1); top: 40%; right: -5%; animation-delay: -3s; }
+  .blob-3 { width: 250px; height: 250px; background: rgba(0,200,150,.08); bottom: 10%; left: 30%; animation-delay: -6s; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-24px)} }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 100px 24px; }
+  .section-label {
+    font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem); letter-spacing: -1px; line-height: 1.1;
+    max-width: 600px;
+  }
+  .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 500px; margin-top: 12px; }
+  .container { max-width: 1160px; margin: 0 auto; }
+
+  /* ── PACKAGES ── */
+  #packages { background: var(--ink); color: var(--white); position: relative; overflow: hidden; }
+  #packages .section-label { color: #8B84FF; }
+  #packages .section-title { color: var(--white); max-width: 100%; }
+  #packages .section-sub { color: rgba(255,255,255,.5); }
+  .packages-header { text-align: center; margin-bottom: 16px; }
+
+  /* Toggle */
+  .billing-toggle {
+    display: inline-flex; align-items: center; gap: 14px;
+    background: rgba(255,255,255,.06); border-radius: 100px;
+    padding: 6px 20px; margin: 28px auto 56px; cursor: pointer;
+    border: 1px solid rgba(255,255,255,.1);
+  }
+  .toggle-label { font-size: .88rem; font-weight: 500; color: rgba(255,255,255,.5); transition: color .2s; }
+  .toggle-label.active { color: #fff; }
+  .toggle-switch {
+    width: 44px; height: 24px; background: var(--accent);
+    border-radius: 100px; position: relative; transition: background .2s; cursor: pointer;
+  }
+  .toggle-switch::after {
+    content: ''; position: absolute; top: 3px; left: 3px;
+    width: 18px; height: 18px; background: #fff; border-radius: 50%;
+    transition: transform .25s cubic-bezier(.4,0,.2,1);
+  }
+  .toggle-switch.annual::after { transform: translateX(20px); }
+  .save-badge {
+    background: var(--green); color: #fff; font-size: .7rem; font-weight: 700;
+    padding: 3px 8px; border-radius: 100px; letter-spacing: .04em;
+  }
+  .billing-toggle-wrap { display: flex; justify-content: center; }
+
+  /* Cards */
+  .packages-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    align-items: start;
+  }
+  .pkg-card {
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+    border-radius: 20px; padding: 36px 32px;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+    position: relative; overflow: hidden;
+  }
+  .pkg-card:hover { transform: translateY(-6px); border-color: rgba(255,255,255,.18); box-shadow: 0 24px 60px rgba(0,0,0,.4); }
+  .pkg-card.featured {
+    background: var(--accent); border-color: var(--accent);
+    transform: translateY(-10px);
+  }
+  .pkg-card.featured:hover { transform: translateY(-16px); }
+  .pkg-badge {
+    display: inline-block; background: rgba(255,255,255,.2); color: #fff;
+    font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 100px; margin-bottom: 20px;
+  }
+  .pkg-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.5rem; margin-bottom: 8px; }
+  .pkg-desc { font-size: .88rem; color: rgba(255,255,255,.55); line-height: 1.6; margin-bottom: 28px; }
+  .pkg-card.featured .pkg-desc { color: rgba(255,255,255,.75); }
+  .pkg-price { display: flex; align-items: flex-end; gap: 4px; margin-bottom: 6px; }
+  .price-currency { font-size: 1.2rem; font-weight: 600; margin-bottom: 6px; }
+  .price-amount {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 3rem; line-height: 1; transition: all .4s ease;
+  }
+  .price-period { font-size: .85rem; color: rgba(255,255,255,.45); margin-bottom: 8px; }
+  .pkg-card.featured .price-period { color: rgba(255,255,255,.65); }
+  .price-note { font-size: .78rem; color: rgba(255,255,255,.35); margin-bottom: 28px; }
+  .pkg-card.featured .price-note { color: rgba(255,255,255,.55); }
+  .pkg-divider { height: 1px; background: rgba(255,255,255,.1); margin-bottom: 28px; }
+  .pkg-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+  .pkg-features li { display: flex; align-items: flex-start; gap: 10px; font-size: .88rem; line-height: 1.5; }
+  .feat-check {
+    width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; margin-top: 1px;
+    display: flex; align-items: center; justify-content: center; font-size: .65rem;
+  }
+  .feat-check.yes { background: rgba(0,200,150,.2); color: var(--green); }
+  .pkg-card.featured .feat-check.yes { background: rgba(255,255,255,.2); color: #fff; }
+  .feat-check.no { background: rgba(255,255,255,.06); color: rgba(255,255,255,.25); }
+  .pkg-btn {
+    width: 100%; padding: 14px; border-radius: 10px; font-family: 'Inter', sans-serif;
+    font-weight: 600; font-size: .95rem; cursor: pointer; transition: all .2s;
+    border: none;
+  }
+  .pkg-btn-outline {
+    background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.2);
+  }
+  .pkg-btn-outline:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.4); }
+  .pkg-btn-solid { background: #fff; color: var(--accent); }
+  .pkg-btn-solid:hover { background: rgba(255,255,255,.9); transform: translateY(-1px); }
+
+  /* ── SERVICES ── */
+  #services { background: var(--paper); }
+  .services-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .services-list { display: flex; flex-direction: column; gap: 8px; margin-top: 40px; }
+  .service-item {
+    display: flex; align-items: flex-start; gap: 18px; padding: 20px 24px;
+    border-radius: 14px; cursor: pointer; transition: background .2s;
+    border: 1px solid transparent;
+  }
+  .service-item:hover, .service-item.active {
+    background: #fff; border-color: var(--mid);
+    box-shadow: 0 4px 20px rgba(0,0,0,.06);
+  }
+  .service-icon {
+    width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center;
+    justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+  }
+  .service-text h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+  .service-text p { font-size: .85rem; color: var(--muted); line-height: 1.5; }
+  .services-visual {
+    background: var(--ink); border-radius: 24px; overflow: hidden;
+    aspect-ratio: 4/5; position: relative;
+    box-shadow: 0 40px 80px rgba(0,0,0,.2);
+  }
+  .mock-phone {
+    position: absolute; inset: 24px; background: #1A1A2E;
+    border-radius: 20px; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .mock-header {
+    padding: 16px 20px 12px;
+    background: #252540;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .mock-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .mock-name { font-size: .8rem; font-weight: 600; color: #fff; }
+  .mock-handle { font-size: .7rem; color: rgba(255,255,255,.4); }
+  .mock-post { padding: 20px; flex: 1; }
+  .mock-post-img {
+    width: 100%; aspect-ratio: 1; border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent), #FF5C35);
+    margin-bottom: 16px; display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+  }
+  .mock-caption { font-size: .8rem; color: rgba(255,255,255,.7); line-height: 1.5; margin-bottom: 16px; }
+  .mock-actions { display: flex; gap: 16px; }
+  .mock-action { font-size: .75rem; color: rgba(255,255,255,.35); display: flex; align-items: center; gap: 5px; }
+  .mock-metrics { display: flex; gap: 12px; padding: 16px 20px; border-top: 1px solid rgba(255,255,255,.06); }
+  .mock-metric { flex: 1; background: rgba(255,255,255,.04); border-radius: 10px; padding: 12px; text-align: center; }
+  .mock-metric-val { font-family: 'Syne', sans-serif; font-weight: 700; font-size: .95rem; color: #fff; }
+  .mock-metric-key { font-size: .65rem; color: rgba(255,255,255,.35); margin-top: 2px; }
+
+  /* ── RESULTS ── */
+  #results { background: #F0EFF9; }
+  .results-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; margin-top: 56px; }
+  .result-card {
+    background: #fff; border-radius: 16px; padding: 28px 24px;
+    border: 1px solid var(--mid); transition: transform .2s, box-shadow .2s;
+  }
+  .result-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.08); }
+  .result-icon { font-size: 2rem; margin-bottom: 14px; }
+  .result-num {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2.2rem;
+    color: var(--accent); line-height: 1; margin-bottom: 6px;
+  }
+  .result-label { font-size: .88rem; color: var(--muted); line-height: 1.4; }
+
+  /* ── FAQ ── */
+  #faq { background: var(--paper); }
+  .faq-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; align-items: start; }
+  .faq-list { display: flex; flex-direction: column; gap: 4px; margin-top: 0; }
+  .faq-item { border: 1px solid var(--mid); border-radius: 12px; overflow: hidden; }
+  .faq-q {
+    width: 100%; background: none; border: none; text-align: left; padding: 20px 24px;
+    font-family: 'Inter', sans-serif; font-size: .95rem; font-weight: 600; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    transition: background .15s;
+  }
+  .faq-q:hover { background: rgba(91,79,232,.03); }
+  .faq-q.open { background: rgba(91,79,232,.04); }
+  .faq-icon { font-size: 1.1rem; color: var(--accent); flex-shrink: 0; transition: transform .2s; }
+  .faq-q.open .faq-icon { transform: rotate(45deg); }
+  .faq-a { display: none; padding: 0 24px 20px; font-size: .9rem; color: var(--muted); line-height: 1.7; }
+  .faq-a.open { display: block; animation: fadeIn .2s ease; }
+
+  /* ── CTA STRIP ── */
+  #cta {
+    background: var(--accent); padding: 80px 24px; text-align: center;
+  }
+  #cta h2 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3rem); color: #fff; letter-spacing: -1px; margin-bottom: 16px;
+  }
+  #cta p { color: rgba(255,255,255,.75); font-size: 1rem; margin-bottom: 36px; }
+  .cta-form {
+    display: flex; gap: 10px; max-width: 480px; margin: 0 auto; flex-wrap: wrap; justify-content: center;
+  }
+  .cta-input {
+    flex: 1; min-width: 220px; padding: 14px 18px; border-radius: 10px; border: none;
+    font-family: 'Inter', sans-serif; font-size: .95rem; outline: none;
+  }
+  .cta-submit {
+    background: var(--ink); color: #fff; border: none; padding: 14px 28px;
+    border-radius: 10px; font-family: 'Inter', sans-serif; font-weight: 600;
+    font-size: .95rem; cursor: pointer; white-space: nowrap; transition: opacity .2s;
+  }
+  .cta-submit:hover { opacity: .85; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,.4); padding: 40px 48px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+  }
+  footer .logo { color: #fff; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { color: rgba(255,255,255,.4); text-decoration: none; font-size: .85rem; transition: color .2s; }
+  .footer-links a:hover { color: #fff; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .packages-grid { grid-template-columns: 1fr; }
+    .pkg-card.featured { transform: none; }
+    .services-layout { grid-template-columns: 1fr; }
+    .services-visual { display: none; }
+    .results-grid { grid-template-columns: 1fr 1fr; }
+    .faq-layout { grid-template-columns: 1fr; gap: 40px; }
+    footer { flex-direction: column; align-items: flex-start; padding: 32px 24px; }
+  }
+
+  /* scroll-reveal */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Social<span>Pulse</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Get Started</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="hero-badge"><span class="dot"></span> Trusted by 200+ Local Businesses</div>
+  <h1>Your Social Media,<br><em>Finally Working</em> For You</h1>
+  <p>Done-for-you content, posting, and growth — so you can focus on running your business, not chasing algorithms.</p>
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="document.getElementById('packages').scrollIntoView({behavior:'smooth'})">View Packages</button>
+    <button class="btn-secondary" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Book Free Call</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num">3.2×</div><div class="stat-label">Average Engagement Lift</div></div>
+    <div class="stat-item"><div class="stat-num">48hr</div><div class="stat-label">Onboarding Turnaround</div></div>
+    <div class="stat-item"><div class="stat-num">200+</div><div class="stat-label">Businesses Served</div></div>
+    <div class="stat-item"><div class="stat-num">98%</div><div class="stat-label">Client Retention</div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="services-layout">
+      <div>
+        <div class="section-label">What We Do</div>
+        <h2 class="section-title">Everything your social needs, handled.</h2>
+        <p class="section-sub">We manage the entire social media operation — strategy, content, scheduling, and analytics — so your brand grows consistently.</p>
+        <div class="services-list">
+          <div class="service-item active reveal">
+            <div class="service-icon" style="background:#EEF0FF">✍️</div>
+            <div class="service-text">
+              <h4>Content Creation</h4>
+              <p>Custom graphics, captions, and video reels tailored to your brand voice and audience.</p>
+            </div>
+          </div>
+          <div class="service-item reveal">
+            <div class="service-icon" style="background:#FFF0ED">📅</div>
+            <div class="service-text">
+              <h4>Scheduled Posting</h4>
+              <p>Consistent posting across Instagram, Facebook, TikTok & LinkedIn — every single day.</p>
+            </div>
+          </div>
+          <div class="service-item reveal">
+            <div class="service-icon" style="background:#E6FBF5">📈</div>
+            <div class="service-text">
+              <h4>Growth & Analytics</h4>
+              <p>Monthly reports with follower growth, engagement rates, reach, and actionable insights.</p>
+            </div>
+          </div>
+          <div class="service-item reveal">
+            <div class="service-icon" style="background:#FFF8E1">💬</div>
+            <div class="service-text">
+              <h4>Community Management</h4>
+              <p>We respond to comments and DMs promptly, keeping your audience engaged and loyal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="services-visual reveal">
+        <div class="mock-phone">
+          <div class="mock-header">
+            <div class="mock-avatar"></div>
+            <div>
+              <div class="mock-name">@yourbusiness</div>
+              <div class="mock-handle">Managed by SocialPulse</div>
+            </div>
+          </div>
+          <div class="mock-post">
+            <div class="mock-post-img">☕</div>
+            <div class="mock-caption">Starting your Monday right — just like our freshly brewed blends. Visit us today and taste the difference. ✨ #CoffeeLovers #LocalBusiness</div>
+            <div class="mock-actions">
+              <div class="mock-action">❤️ 284</div>
+              <div class="mock-action">💬 47</div>
+              <div class="mock-action">📤 Share</div>
+            </div>
+          </div>
+          <div class="mock-metrics">
+            <div class="mock-metric"><div class="mock-metric-val">4.8K</div><div class="mock-metric-key">Reach</div></div>
+            <div class="mock-metric"><div class="mock-metric-val">12%</div><div class="mock-metric-key">Engage</div></div>
+            <div class="mock-metric"><div class="mock-metric-val">+38</div><div class="mock-metric-key">Follows</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div class="container">
+    <div class="packages-header reveal">
+      <div class="section-label">Pricing</div>
+      <h2 class="section-title" style="color:#fff;max-width:100%;">Simple, transparent packages</h2>
+      <p class="section-sub" style="margin:12px auto 0;">No hidden fees. No lock-in contracts. Cancel anytime.</p>
+    </div>
+
+    <div class="billing-toggle-wrap reveal">
+      <div class="billing-toggle" id="billingToggle" onclick="toggleBilling()">
+        <span class="toggle-label active" id="lbl-monthly">Monthly</span>
+        <div class="toggle-switch" id="toggleSwitch"></div>
+        <span class="toggle-label" id="lbl-annual">Annual</span>
+        <span class="save-badge">Save 20%</span>
+      </div>
+    </div>
+
+    <div class="packages-grid">
+
+      <!-- STARTER -->
+      <div class="pkg-card reveal">
+        <div class="pkg-badge">Starter</div>
+        <div class="pkg-name">Launchpad</div>
+        <div class="pkg-desc">Perfect for businesses just starting their social media journey.</div>
+        <div class="pkg-price">
+          <span class="price-currency">$</span>
+          <span class="price-amount" id="price-1">397</span>
+        </div>
+        <div class="price-period">/ month</div>
+        <div class="price-note" id="note-1">Billed monthly · No commitment</div>
+        <div class="pkg-divider"></div>
+        <ul class="pkg-features">
+          <li><span class="feat-check yes">✓</span> 3 platforms (IG, FB, Google)</li>
+          <li><span class="feat-check yes">✓</span> 12 posts per month</li>
+          <li><span class="feat-check yes">✓</span> Custom graphics & captions</li>
+          <li><span class="feat-check yes">✓</span> Monthly performance report</li>
+          <li><span class="feat-check yes">✓</span> 1 revision round per post</li>
+          <li><span class="feat-check no">–</span> Reel / video content</li>
+          <li><span class="feat-check no">–</span> Community management</li>
+          <li><span class="feat-check no">–</span> Paid ads management</li>
+        </ul>
+        <button class="pkg-btn pkg-btn-outline" onclick="selectPlan('Launchpad')">Get Started</button>
+      </div>
+
+      <!-- FEATURED -->
+      <div class="pkg-card featured reveal">
+        <div class="pkg-badge">⭐ Most Popular</div>
+        <div class="pkg-name">Growth</div>
+        <div class="pkg-desc">For businesses ready to grow their audience and drive real leads.</div>
+        <div class="pkg-price">
+          <span class="price-currency">$</span>
+          <span class="price-amount" id="price-2">797</span>
+        </div>
+        <div class="price-period">/ month</div>
+        <div class="price-note" id="note-2">Billed monthly · No commitment</div>
+        <div class="pkg-divider"></div>
+        <ul class="pkg-features">
+          <li><span class="feat-check yes">✓</span> 5 platforms including TikTok</li>
+          <li><span class="feat-check yes">✓</span> 20 posts per month</li>
+          <li><span class="feat-check yes">✓</span> 4 Reels / short-form videos</li>
+          <li><span class="feat-check yes">✓</span> Community management</li>
+          <li><span class="feat-check yes">✓</span> Weekly analytics dashboard</li>
+          <li><span class="feat-check yes">✓</span> Unlimited revisions</li>
+          <li><span class="feat-check yes">✓</span> Dedicated account manager</li>
+          <li><span class="feat-check no">–</span> Paid ads management</li>
+        </ul>
+        <button class="pkg-btn pkg-btn-solid" onclick="selectPlan('Growth')">Start Growing</button>
+      </div>
+
+      <!-- PRO -->
+      <div class="pkg-card reveal">
+        <div class="pkg-badge">Pro</div>
+        <div class="pkg-name">Dominator</div>
+        <div class="pkg-desc">Full-service management for businesses that want to dominate their market.</div>
+        <div class="pkg-price">
+          <span class="price-currency">$</span>
+          <span class="price-amount" id="price-3">1497</span>
+        </div>
+        <div class="price-period">/ month</div>
+        <div class="price-note" id="note-3">Billed monthly · No commitment</div>
+        <div class="pkg-divider"></div>
+        <ul class="pkg-features">
+          <li><span class="feat-check yes">✓</span> All platforms + LinkedIn</li>
+          <li><span class="feat-check yes">✓</span> 30+ posts per month</li>
+          <li><span class="feat-check yes">✓</span> 8 Reels + 2 long-form videos</li>
+          <li><span class="feat-check yes">✓</span> Full community management</li>
+          <li><span class="feat-check yes">✓</span> Paid ads management ($500 ad spend incl.)</li>
+          <li><span class="feat-check yes">✓</span> Bi-weekly strategy calls</li>
+          <li><span class="feat-check yes">✓</span> Competitor analysis</li>
+          <li><span class="feat-check yes">✓</span> Priority 24/7 support</li>
+        </ul>
+        <button class="pkg-btn pkg-btn-outline" onclick="selectPlan('Dominator')">Go Pro</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-label">Proven Results</div>
+      <h2 class="section-title" style="max-width:100%;text-align:center;">Numbers that actually matter</h2>
+      <p class="section-sub" style="max-width:600px;text-align:center;margin:12px auto 0;">Real data from real local businesses we've managed over the past 18 months.</p>
+    </div>
+    <div class="results-grid">
+      <div class="result-card reveal"><div class="result-icon">📣</div><div class="result-num">+318%</div><div class="result-label">Average reach increase within 90 days</div></div>
+      <div class="result-card reveal"><div class="result-icon">❤️</div><div class="result-num">+240%</div><div class="result-label">Engagement rate improvement across all platforms</div></div>
+      <div class="result-card reveal"><div class="result-icon">🛒</div><div class="result-num">+67%</div><div class="result-label">In-store / website traffic from social referrals</div></div>
+      <div class="result-card reveal"><div class="result-icon">⭐</div><div class="result-num">4.9/5</div><div class="result-label">Average client satisfaction score</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="faq-layout">
+      <div class="reveal">
+        <div class="section-label">FAQ</div>
+        <h2 class="section-title">Common questions, answered.</h2>
+        <p class="section-sub" style="margin-top:16px;">Still unsure? Book a free 20-minute strategy call and we'll walk you through everything.</p>
+        <button class="btn-primary" style="margin-top:28px" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Book Free Call</button>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-q open" onclick="toggleFaq(this)"><span>Do I need to provide content or photos?</span><span class="faq-icon">+</span></button>
+          <div class="faq-a open">Not at all. We create everything from scratch using your brand colours, logo, and a short onboarding questionnaire. You can optionally send us photos or videos to incorporate, but it's never required.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span>How quickly will I see results?</span><span class="faq-icon">+</span></button>
+          <div class="faq-a">Most clients see measurable improvements in engagement within the first 30 days. Significant follower growth and lead generation typically develop over 60–90 days of consistent posting.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span>Can I approve posts before they go live?</span><span class="faq-icon">+</span></button>
+          <div class="faq-a">Yes — all plans include an approval workflow. We'll share your monthly content calendar and you can request edits before anything is published.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span>Is there a minimum contract length?</span><span class="faq-icon">+</span></button>
+          <div class="faq-a">No lock-in contracts. All packages are month-to-month. You can upgrade, downgrade, or cancel with 14 days' notice. We earn your business every month.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span>Which platforms do you manage?</span><span class="faq-icon">+</span></button>
+          <div class="faq-a">We cover Instagram, Facebook, TikTok, LinkedIn, and Google Business Profile. The platforms included depend on your chosen package — see the package details above.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <h2>Ready to grow your business?</h2>
+  <p>Enter your email and we'll reach out within 24 hours to schedule your free strategy session.</p>
+  <div class="cta-form">
+    <input class="cta-input" type="email" placeholder="your@email.com" id="ctaEmail">
+    <button class="cta-submit" onclick="submitCTA()">Claim Free Strategy Call</button>
+  </div>
+  <p id="cta-success" style="color:#fff;margin-top:18px;display:none;font-weight:600;">✅ Got it! We'll be in touch within 24 hours.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Social<span style="color:#8B84FF">Pulse</span></div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+  </div>
+  <div style="font-size:.8rem;">© 2025 SocialPulse. All rights reserved.</div>
+</footer>
+
+<script>
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── BILLING TOGGLE ──
+  const prices = { monthly: [397,797,1497], annual: [318,638,1198] };
+  let isAnnual = false;
+  function toggleBilling() {
+    isAnnual = !isAnnual;
+    document.getElementById('toggleSwitch').classList.toggle('annual', isAnnual);
+    document.getElementById('lbl-monthly').classList.toggle('active', !isAnnual);
+    document.getElementById('lbl-annual').classList.toggle('active', isAnnual);
+    const set = isAnnual ? prices.annual : prices.monthly;
+    [1,2,3].forEach((i,idx) => {
+      const el = document.getElementById('price-'+i);
+      el.style.transform = 'scale(.85)';
+      el.style.opacity = '0';
+      setTimeout(() => {
+        el.textContent = set[idx];
+        document.getElementById('note-'+i).textContent = isAnnual
+          ? 'Billed annually · Best value' : 'Billed monthly · No commitment';
+        el.style.transform = 'scale(1)'; el.style.opacity = '1';
+      }, 200);
+    });
+  }
+
+  // ── FAQ ──
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const wasOpen = btn.classList.contains('open');
+    document.querySelectorAll('.faq-q').forEach(b => {
+      b.classList.remove('open');
+      b.nextElementSibling.classList.remove('open');
+    });
+    if(!wasOpen) { btn.classList.add('open'); answer.classList.add('open'); }
+  }
+
+  // ── SELECT PLAN ──
+  function selectPlan(name) {
+    document.getElementById('cta').scrollIntoView({behavior:'smooth'});
+    setTimeout(() => {
+      document.getElementById('ctaEmail').placeholder = `Great choice! Enter your email for ${name}...`;
+      document.getElementById('ctaEmail').focus();
+    }, 600);
+  }
+
+  // ── CTA SUBMIT ──
+  function submitCTA() {
+    const val = document.getElementById('ctaEmail').value;
+    if(!val || !val.includes('@')) { alert('Please enter a valid email address.'); return; }
+    document.getElementById('cta-success').style.display = 'block';
+    document.querySelector('.cta-form').style.display = 'none';
+  }
+</script>
+</body>
+</html>
